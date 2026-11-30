@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { PROJECTS, type Project } from "@/lib/data";
+import Link from "next/link";
+import { FEATURED_PROJECTS, type Project } from "@/lib/data";
 import { SectionHead } from "../ui/SectionHead";
 import { TechLogo } from "../ui/TechLogo";
 import { iv } from "../ui/Reveal";
@@ -11,7 +12,7 @@ const Bar = ({ w = "100%", h = 8, dark = false }: { w?: string; h?: number; dark
 );
 
 /** Grayscale, hand-built stand-ins that hint at what each product does. */
-function Mock({ kind }: { kind: Project["mock"] }) {
+function Mock({ kind }: { kind: NonNullable<Project["mock"]> }) {
   if (kind === "aspire")
     return (
       <div className="mk">
@@ -123,10 +124,11 @@ export function Work() {
   return (
     <section id="work" className="section work" aria-labelledby="work-h">
       <div className="wrap">
-        <SectionHead n="03" label="Selected work" lead="Things I’ve" accent="built." id="work-h" />
+        <SectionHead n="03" label="Featured work" lead="Things I’ve" accent="built." id="work-h" />
 
-        <div className="gal rv" style={{ ...iv(2), ["--n" as string]: PROJECTS.length }}>
-          {PROJECTS.map((p, i) => {
+        <div className="gal rv" style={{ ...iv(2), ["--n" as string]: FEATURED_PROJECTS.length }}>
+          {FEATURED_PROJECTS.map((p, i) => {
+            const num = String(i + 1).padStart(2, "0");
             const isOpen = open === i;
             return (
               <article
@@ -139,12 +141,12 @@ export function Work() {
                   type="button"
                   className="spine"
                   aria-expanded={isOpen}
-                  aria-label={`${isOpen ? "Showing" : "Show"} project ${p.index}: ${p.title}`}
+                  aria-label={`${isOpen ? "Showing" : "Show"} project ${num}: ${p.title}`}
                   tabIndex={isOpen ? -1 : 0}
                   onClick={() => setOpen(i)}
                   onFocus={() => setOpen(i)}
                 >
-                  <span className="mono sp-n">{p.index}</span>
+                  <span className="mono sp-n">{num}</span>
                   <span className="sp-t">{p.title}</span>
                   <span className="sp-plus" aria-hidden>
                     +
@@ -155,7 +157,7 @@ export function Work() {
                   <div className="open-in" inert={!isOpen}>
                     <div className="txt">
                       <p className="mono kick">
-                        {p.index} — {p.kicker}
+                        {num} — {p.kicker}
                       </p>
                       <h3 className="ttl">{p.title}</h3>
                       <p className="desc">{p.description}</p>
@@ -197,7 +199,7 @@ export function Work() {
                       </div>
                     </div>
                     <figure className="ui">
-                      <Mock kind={p.mock} />
+                      {p.mock && <Mock kind={p.mock} />}
                       <figcaption className="mono">Illustrative UI</figcaption>
                     </figure>
                   </div>
@@ -206,10 +208,19 @@ export function Work() {
             );
           })}
         </div>
+
+        <div className="all-row rv" style={iv(3)}>
+          <p className="mono">Showing {FEATURED_PROJECTS.length} featured projects</p>
+          <Link href="/projects" className="btn btn-primary">
+            View all projects <span aria-hidden>→</span>
+          </Link>
+        </div>
       </div>
 
       <style>{`
 @layer components {
+  .all-row { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .all-row .mono { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
   .gal { margin-top: 56px; display: flex; flex-direction: column; gap: 12px; container-type: inline-size; }
   .pn { position: relative; border-radius: 28px; background: var(--card); box-shadow: var(--hair); overflow: hidden; transition: box-shadow .7s var(--ease); }
   .pn.open { box-shadow: var(--hair), var(--lift); }

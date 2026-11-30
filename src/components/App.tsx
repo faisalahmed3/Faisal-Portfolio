@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import dynamic from "next/dynamic";
-import { ScrollProvider } from "@/lib/scroll";
+import { ScrollProvider, scrollToTarget } from "@/lib/scroll";
 import { RevealObserver } from "./ui/Reveal";
 import { Navigation } from "./Navigation";
 import { Hero } from "./hero/Hero";
@@ -17,6 +18,20 @@ const Contact = dynamic(() => import("./sections/Contact").then((m) => m.Contact
 const Footer = dynamic(() => import("./sections/Contact").then((m) => m.Footer));
 
 export function App() {
+  // Sections are code-split, so a "/#work" link (e.g. back from /projects) has to wait for its target.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || id === "top") return;
+    let tries = 0;
+    const t = window.setInterval(() => {
+      if (document.getElementById(id) || tries++ > 30) {
+        window.clearInterval(t);
+        if (document.getElementById(id)) window.setTimeout(() => scrollToTarget(id), 350);
+      }
+    }, 100);
+    return () => window.clearInterval(t);
+  }, []);
+
   return (
     <ScrollProvider>
       <RevealObserver />

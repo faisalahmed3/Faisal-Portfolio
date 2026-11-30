@@ -7,7 +7,8 @@ import { iv } from "./ui/Reveal";
 
 const SECTION_IDS = ["about", "skills", "work", "certifications", "experience", "achievements", "contact"];
 
-export function Navigation() {
+export function Navigation({ subpage = false }: { subpage?: boolean }) {
+  const base = subpage ? "/" : "";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -40,6 +41,7 @@ export function Navigation() {
 
   /* active section */
   useEffect(() => {
+    if (subpage) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -66,7 +68,7 @@ export function Navigation() {
       clearTimeout(timer);
       io.disconnect();
     };
-  }, []);
+  }, [subpage]);
 
   /* sliding indicator under the active link */
   const measure = useCallback(() => {
@@ -92,11 +94,13 @@ export function Navigation() {
   }, [open]);
 
   const go = (id: string) => (e: React.MouseEvent) => {
+    if (subpage) return setOpen(false); // follow the real "/#id" link back to the home page
     e.preventDefault();
     setOpen(false);
     requestAnimationFrame(() => scrollToTarget(id));
   };
   const top = (e: React.MouseEvent) => {
+    if (subpage) return;
     e.preventDefault();
     setOpen(false);
     scrollToTarget(0);
@@ -108,7 +112,7 @@ export function Navigation() {
       <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
         <div className="nav-progress" ref={bar} aria-hidden />
         <div className="nav-in">
-          <a href="#top" className="brand" onClick={top} aria-label={`${PROFILE.name} — back to top`}>
+          <a href={`${base}#top`} className="brand" onClick={top} aria-label={`${PROFILE.name} — back to top`}>
             <span className="mark" aria-hidden>
               {PROFILE.initials}
             </span>
@@ -120,7 +124,7 @@ export function Navigation() {
               {NAV.map((l) => (
                 <li key={l.id}>
                   <a
-                    href={`#${l.id}`}
+                    href={`${base}#${l.id}`}
                     ref={(el) => {
                       links.current[l.id] = el;
                     }}
@@ -155,7 +159,7 @@ export function Navigation() {
         <ul>
           {NAV.map((l, i) => (
             <li key={l.id} style={iv(i)}>
-              <a href={`#${l.id}`} onClick={go(l.id)}>
+              <a href={`${base}#${l.id}`} onClick={go(l.id)}>
                 <span className="mono">{l.n}</span>
                 {l.label}
               </a>
