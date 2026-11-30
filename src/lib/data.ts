@@ -373,15 +373,6 @@ export const ACHIEVEMENTS: Achievement[] = [
     logo: "medal",
   },
   {
-    id: "hsc",
-    label: "HSC GPA",
-    caption: "Out of 5.00",
-    detail: "Omargani M. E. S College",
-    value: 4.17,
-    decimals: 2,
-    logo: "cap",
-  },
-  {
     id: "ssc",
     label: "SSC GPA",
     caption: "Out of 5.00 · Science",
@@ -390,4 +381,22 @@ export const ACHIEVEMENTS: Achievement[] = [
     decimals: 2,
     logo: "cap",
   },
+  {
+    id: "hsc",
+    label: "HSC GPA",
+    caption: "Out of 5.00 · Science",
+    detail: "Omargani M. E. S College",
+    value: 4.17,
+    decimals: 2,
+    logo: "cap",
+  },
+  {
+    id: "BSc",
+    label: "CGPA",
+    caption: "Out of 4.00 · BSc in CSE",
+    detail: "East Delta University",
+    value: 3.04,
+    decimals: 2,
+    logo: "cap",
+  }
 ];
