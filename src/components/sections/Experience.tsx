@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCallback, useRef } from "react";
@@ -90,7 +91,7 @@ export function Experience() {
   .stop.lit .sc { opacity: 1; transform: none; }
   .sc h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
   .sc .pl { margin-top: 6px; font-size: 16px; color: var(--ink-2); }
-  .sc .dt { margin-top: 10px; font-size: 15px; color: var(--mute); max-width: 60ch; }
+  .sc .dt { margin-top: 10px; font-size: 15px; color: var(--mute); max-width: 60ch; white-space: pre-line; }
   .dash { border: 1.5px dashed rgba(13,13,13,.3); border-radius: 24px; padding: 26px 28px 30px; }
   .dash .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
   .dash h3 { margin: 6px 0 18px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }

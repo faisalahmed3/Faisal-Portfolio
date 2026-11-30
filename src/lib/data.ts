@@ -281,7 +281,7 @@ export const EXPERIENCE: Stop[] = [
     title: "BSc in Computer Science and Engineering",
     place: "East Delta University",
     detail:
-      "Dean's List Recognition (Summer 2024) — achieved 3.50+ GPA for outstanding academic performance.",
+      "CGPA 3.04 out of 4.00.\nDean's List Recognition (Summer 2024) — achieved 3.50+ GPA for outstanding academic performance.",
   },
   {
     id: "edu-day",
